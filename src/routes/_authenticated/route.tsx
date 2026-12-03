@@ -33,16 +33,21 @@ export const Route = createFileRoute("/_authenticated")({
 
     // Claim a Founding 1,000 place on first arrival (wherever the member lands).
     if (!membershipChecked.has(data.user.id)) {
-      const { data: member } = await supabase
+      const { data: member, error: memberError } = await supabase
         .from("elite_members")
         .select("user_id")
         .eq("user_id", data.user.id)
         .maybeSingle();
-      if (!member) {
+      if (!memberError && member) {
+        membershipChecked.add(data.user.id);
+      } else if (!memberError) {
         const name = (data.user.user_metadata?.["full_name"] as string | undefined) ?? null;
-        await supabase.rpc("claim_membership", name ? { _full_name: name } : {});
+        const { error: claimError } = await supabase.rpc(
+          "claim_membership",
+          name ? { _full_name: name } : {},
+        );
+        if (!claimError) membershipChecked.add(data.user.id);
       }
-      membershipChecked.add(data.user.id);
     }
 
     return { user: data.user };

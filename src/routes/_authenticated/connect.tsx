@@ -90,11 +90,13 @@ function Networking() {
   const data = useQuery({
     queryKey: ["member-directory"],
     queryFn: async () => {
-      const { data: profiles } = await supabase
+      const { data: profiles, error } = await supabase
         .from("profiles")
         .select("id, full_name, headline, location, skills, avatar_url")
         .eq("is_public", true)
+        .eq("onboarding_completed", true)
         .limit(60);
+      if (error) throw error;
       return { profiles: profiles ?? [] };
     },
   });
@@ -199,7 +201,16 @@ function Networking() {
           );
         })}
 
-        {!data.isLoading && (data.data?.profiles ?? []).length === 0 ? (
+        {data.isLoading ? <p className="text-sm text-muted-foreground">Loading members…</p> : null}
+        {data.isError ? (
+          <div role="alert" className="text-sm text-destructive">
+            Could not load members.{" "}
+            <button className="underline" onClick={() => void data.refetch()}>
+              Try again
+            </button>
+          </div>
+        ) : null}
+        {!data.isLoading && !data.isError && (data.data?.profiles ?? []).length === 0 ? (
           <p className="text-sm text-muted-foreground">No public member profiles yet.</p>
         ) : null}
       </section>
