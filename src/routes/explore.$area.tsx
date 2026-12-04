@@ -15,11 +15,19 @@ export const Route = createFileRoute("/explore/$area")({
   },
   head: ({ loaderData, params }) =>
     loaderData
-      ? pageHead(`/explore/${params.area}`, `${loaderData.name} — Digital Intelligence Marketplace`, loaderData.summary)
+      ? pageHead(
+          `/explore/${params.area}`,
+          `${loaderData.name} — Digital Intelligence Marketplace`,
+          loaderData.summary,
+        )
       : { meta: [{ title: "Not found — DIM" }, { name: "robots", content: "noindex" }] },
   notFoundComponent: () => (
     <SiteLayout>
-      <PageHero eyebrow="Explore DIM" title="We couldn't find that part of DIM." intro="It may have moved or not exist yet.">
+      <PageHero
+        eyebrow="Explore DIM"
+        title="We couldn't find that part of DIM."
+        intro="It may have moved or not exist yet."
+      >
         <Button asChild>
           <Link to="/explore">See the full ecosystem</Link>
         </Button>
@@ -51,7 +59,9 @@ function AreaPage() {
             </ul>
           </div>
           <div className="rounded-2xl border border-border bg-card p-6">
-            <h3 className="font-display text-lg font-bold">{live ? "What you get" : "What's planned"}</h3>
+            <h3 className="font-display text-lg font-bold">
+              {live ? "What you get" : "What's planned"}
+            </h3>
             <ul className="mt-4 space-y-2">
               {a.benefits.map((x) => (
                 <li key={x} className="flex gap-2 text-sm">
@@ -71,11 +81,19 @@ function AreaPage() {
         </div>
       </Section>
 
-      <CtaBand title={live ? `Start using ${a.name}` : `Follow ${a.name} as it develops`} body="One DIM account gives you access to every part of the ecosystem that is open today.">
+      <CtaBand
+        title={live ? `Start using ${a.name}` : `Follow ${a.name} as it develops`}
+        body="One DIM account gives you access to every part of the ecosystem that is open today."
+      >
         <Button asChild size="lg" className="bg-ember text-primary-foreground">
           <a href={a.appPath}>{a.cta}</a>
         </Button>
-        <Button asChild size="lg" variant="outline" className="border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground/10">
+        <Button
+          asChild
+          size="lg"
+          variant="outline"
+          className="border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground/10"
+        >
           <Link to="/explore">Back to the ecosystem</Link>
         </Button>
       </CtaBand>

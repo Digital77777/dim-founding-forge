@@ -22,18 +22,36 @@ function ProgressPage() {
     queryFn: async () => {
       const [lessons, totalLessons, courses, projects, posts, comments, tools, saves] =
         await Promise.all([
-          supabase.from("lesson_progress").select("id", { count: "exact", head: true }).eq("user_id", userId!),
+          supabase
+            .from("lesson_progress")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", userId!),
           supabase.from("lessons").select("id", { count: "exact", head: true }),
           supabase
             .from("enrollments")
             .select("id", { count: "exact", head: true })
             .eq("user_id", userId!)
             .not("completed_at", "is", null),
-          supabase.from("projects").select("id", { count: "exact", head: true }).eq("user_id", userId!),
-          supabase.from("posts").select("id", { count: "exact", head: true }).eq("user_id", userId!),
-          supabase.from("comments").select("id", { count: "exact", head: true }).eq("user_id", userId!),
-          supabase.from("tool_views").select("id", { count: "exact", head: true }).eq("user_id", userId!),
-          supabase.from("tool_saves").select("id", { count: "exact", head: true }).eq("user_id", userId!),
+          supabase
+            .from("projects")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", userId!),
+          supabase
+            .from("posts")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", userId!),
+          supabase
+            .from("comments")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", userId!),
+          supabase
+            .from("tool_views")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", userId!),
+          supabase
+            .from("tool_saves")
+            .select("id", { count: "exact", head: true })
+            .eq("user_id", userId!),
         ]);
       return {
         lessons: lessons.count ?? 0,
@@ -84,7 +102,9 @@ function ProgressPage() {
             </p>
             <p className="mt-1 text-xs text-muted-foreground">{stage.promise}</p>
             <Bar value={pct[stage.key] ?? 0} className="mt-4" />
-            <p className="mt-2 text-xs tabular-nums text-muted-foreground">{pct[stage.key] ?? 0}%</p>
+            <p className="mt-2 text-xs tabular-nums text-muted-foreground">
+              {pct[stage.key] ?? 0}%
+            </p>
           </div>
         ))}
       </section>

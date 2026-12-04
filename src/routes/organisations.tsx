@@ -61,9 +61,10 @@ function Organisations() {
         <div className="mt-8 max-w-3xl rounded-2xl border border-border bg-surface p-6 text-sm">
           <p className="font-semibold">What's available today</p>
           <p className="mt-2 text-muted-foreground">
-            DIM's public platform — the Learning Hub, AI Tools Directory, community and career features — is available to
-            individuals now. Formal partnership programmes, packages and pricing are not yet published; every collaboration
-            starts with a conversation so we can agree what makes sense.
+            DIM's public platform — the Learning Hub, AI Tools Directory, community and career
+            features — is available to individuals now. Formal partnership programmes, packages and
+            pricing are not yet published; every collaboration starts with a conversation so we can
+            agree what makes sense.
           </p>
         </div>
       </Section>
@@ -71,8 +72,13 @@ function Organisations() {
       <section id="enquiry" className="scroll-mt-20 bg-surface py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 className="font-display text-3xl font-extrabold sm:text-4xl">Partnership enquiry</h2>
-            <p className="mt-4 text-muted-foreground">Tell us about your organisation and what you'd like to explore. The DIM team reviews every enquiry.</p>
+            <h2 className="font-display text-3xl font-extrabold sm:text-4xl">
+              Partnership enquiry
+            </h2>
+            <p className="mt-4 text-muted-foreground">
+              Tell us about your organisation and what you'd like to explore. The DIM team reviews
+              every enquiry.
+            </p>
           </div>
           <EnquiryForm sourcePage="/organisations" defaultType="University or student community" />
         </div>

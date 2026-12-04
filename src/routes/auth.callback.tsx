@@ -9,8 +9,8 @@ export const Route = createFileRoute("/auth/callback")({
   ssr: false,
   validateSearch: (search: Record<string, unknown>) => ({
     redirect:
-      typeof search.redirect === "string" && search.redirect.startsWith("/")
-        ? search.redirect
+      typeof search["redirect"] === "string" && search["redirect"].startsWith("/")
+        ? search["redirect"]
         : "/community",
   }),
   component: AuthCallbackPage,

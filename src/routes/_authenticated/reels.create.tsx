@@ -182,7 +182,12 @@ function CreateReel() {
               />
               {preview ? (
                 <div className="relative overflow-hidden rounded-xl border border-border bg-ink">
-                  <video src={preview} controls playsInline className="max-h-80 w-full object-contain" />
+                  <video
+                    src={preview}
+                    controls
+                    playsInline
+                    className="max-h-80 w-full object-contain"
+                  />
                   <button
                     type="button"
                     onClick={() => pickFile(null)}
