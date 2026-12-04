@@ -302,7 +302,8 @@ export function MediaPostCard({
     const container = mediaContainerRef.current;
     if (!container) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio >= 0.6),
+      ([entry]) =>
+        setInView(Boolean(entry && entry.isIntersecting && entry.intersectionRatio >= 0.6)),
       { threshold: [0, 0.6, 1] },
     );
     observer.observe(container);

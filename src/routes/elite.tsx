@@ -17,26 +17,80 @@ export const Route = createFileRoute("/elite")({
       "DIM ELITE connects learning, AI tools, career development, community and creator resources in one membership. The first 1,000 eligible members get free access during the beta.",
     ),
   errorComponent: () => <Elite open={null} />,
-  component: () => <Elite open={Route.useLoaderData().remaining > 0} />,
+  component: ElitePage,
 });
 
+function ElitePage() {
+  return <Elite open={Route.useLoaderData().remaining > 0} />;
+}
+
 const INCLUDED: { name: string; detail: string; status: Status }[] = [
-  { name: "Learning Hub & learning paths", detail: "Courses and resources across AI fundamentals and practical skills.", status: "available" },
-  { name: "AI Tools Directory", detail: "Curated AI tools grouped by what they help you do.", status: "available" },
-  { name: "Career development", detail: "Guided goal setup, career resources and milestone tracking.", status: "available" },
-  { name: "AI career guidance", detail: "An AI-generated personal roadmap and next-step suggestions. Advice, not a guarantee.", status: "beta" },
-  { name: "Community", detail: "Spaces, posts, reels, comments and a member directory.", status: "available" },
-  { name: "Build Hub & portfolio", detail: "Record projects and share a portfolio.", status: "available" },
+  {
+    name: "Learning Hub & learning paths",
+    detail: "Courses and resources across AI fundamentals and practical skills.",
+    status: "available",
+  },
+  {
+    name: "AI Tools Directory",
+    detail: "Curated AI tools grouped by what they help you do.",
+    status: "available",
+  },
+  {
+    name: "Career development",
+    detail: "Guided goal setup, career resources and milestone tracking.",
+    status: "available",
+  },
+  {
+    name: "AI career guidance",
+    detail: "An AI-generated personal roadmap and next-step suggestions. Advice, not a guarantee.",
+    status: "beta",
+  },
+  {
+    name: "Community",
+    detail: "Spaces, posts, reels, comments and a member directory.",
+    status: "available",
+  },
+  {
+    name: "Build Hub & portfolio",
+    detail: "Record projects and share a portfolio.",
+    status: "available",
+  },
   { name: "Creator Hub", detail: "Creator learning and resources.", status: "available" },
-  { name: "Achievements & progress", detail: "Badges and a scorecard of your progress.", status: "available" },
+  {
+    name: "Achievements & progress",
+    detail: "Badges and a scorecard of your progress.",
+    status: "available",
+  },
   { name: "Beta feedback centre", detail: "Tell the DIM team what to build next.", status: "beta" },
-  { name: "Marketplace", detail: "Offer and discover digital products and services.", status: "development" },
-  { name: "Events & workshops", detail: "Live and online community events.", status: "development" },
-  { name: "Opportunities & earning pathways", detail: "Discover relevant opportunities.", status: "development" },
-  { name: "Mentorship, interview prep, jobs board", detail: "Further career experiences.", status: "planned" },
+  {
+    name: "Marketplace",
+    detail: "Offer and discover digital products and services.",
+    status: "development",
+  },
+  {
+    name: "Events & workshops",
+    detail: "Live and online community events.",
+    status: "development",
+  },
+  {
+    name: "Opportunities & earning pathways",
+    detail: "Discover relevant opportunities.",
+    status: "development",
+  },
+  {
+    name: "Mentorship, interview prep, jobs board",
+    detail: "Further career experiences.",
+    status: "planned",
+  },
 ];
 
-const WHO = ["Students", "Early-career professionals", "People exploring AI", "Creators and freelancers", "People applying AI to their existing work or studies"];
+const WHO = [
+  "Students",
+  "Early-career professionals",
+  "People exploring AI",
+  "Creators and freelancers",
+  "People applying AI to their existing work or studies",
+];
 
 function Elite({ open }: { open: boolean | null }) {
   return (
@@ -50,7 +104,9 @@ function Elite({ open }: { open: boolean | null }) {
           <Link to="/auth">Join DIM ELITE</Link>
         </Button>
         <Button asChild size="lg" variant="outline">
-          <Link to="/auth" search={{ mode: "signin" }}>I already have an account</Link>
+          <Link to="/auth" search={{ mode: "signin" }}>
+            I already have an account
+          </Link>
         </Button>
       </PageHero>
 
@@ -63,12 +119,22 @@ function Elite({ open }: { open: boolean | null }) {
       <Section tone="surface" eyebrow="Who it's for" title="Wherever you're starting from">
         <ul className="flex flex-wrap gap-3">
           {WHO.map((w) => (
-            <li key={w} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium">{w}</li>
+            <li
+              key={w}
+              className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium"
+            >
+              {w}
+            </li>
           ))}
         </ul>
       </Section>
 
-      <Section id="availability" eyebrow="Included experiences" title="What's available now — and what's coming" intro="Every feature is labelled honestly. Features in development appear in the app as Coming Soon and become available to members as they launch.">
+      <Section
+        id="availability"
+        eyebrow="Included experiences"
+        title="What's available now — and what's coming"
+        intro="Every feature is labelled honestly. Features in development appear in the app as Coming Soon and become available to members as they launch."
+      >
         <ul className="grid gap-4 md:grid-cols-2">
           {INCLUDED.map((f) => (
             <li key={f.name} className="rounded-2xl border border-border bg-card p-5">
@@ -98,7 +164,9 @@ function Elite({ open }: { open: boolean | null }) {
           </ul>
           {open !== null ? (
             <p className="mt-5 text-sm font-semibold text-primary">
-              {open ? "Founding places are currently open." : "All founding places have now been claimed."}
+              {open
+                ? "Founding places are currently open."
+                : "All founding places have now been claimed."}
             </p>
           ) : null}
         </div>
@@ -123,14 +191,59 @@ function Elite({ open }: { open: boolean | null }) {
       <Section tone="surface" eyebrow="FAQ" title="Questions about DIM ELITE">
         <Faq
           items={[
-            { q: "What is DIM ELITE?", a: "A membership within Digital Intelligence Marketplace that brings DIM's learning, AI tools, career, community and creator experiences together in one account." },
-            { q: "Who can join?", a: "Anyone who wants to explore and apply AI — students, professionals, creators and curious newcomers. You don't need to be technical." },
-            { q: "How does DIM ELITE relate to DIM?", a: "DIM is the company and the wider ecosystem. DIM ELITE is a flagship offering within it." },
-            { q: "What is included?", a: <>See the list above — each item shows whether it is available now, in beta or in development.</> },
-            { q: "How does beta access work?", a: "The first 1,000 eligible members get free access throughout the beta. There is no fixed end date, and we don't promise free access beyond the beta period." },
-            { q: "Which features are available now?", a: "Learning Hub, AI Tools Directory, Community, career development, Build Hub, Creator Hub and achievements. The marketplace, events and opportunities are in development." },
-            { q: "How do I access my account?", a: <>Use <Link to="/auth" search={{ mode: "signin" }} className="text-primary underline">Sign In</Link> with the email or Google account you joined with.</> },
-            { q: "Where can I find help?", a: <>Send us a message through the <Link to="/contact" className="text-primary underline">contact page</Link>, or share feedback in the app's beta feedback centre.</> },
+            {
+              q: "What is DIM ELITE?",
+              a: "A membership within Digital Intelligence Marketplace that brings DIM's learning, AI tools, career, community and creator experiences together in one account.",
+            },
+            {
+              q: "Who can join?",
+              a: "Anyone who wants to explore and apply AI — students, professionals, creators and curious newcomers. You don't need to be technical.",
+            },
+            {
+              q: "How does DIM ELITE relate to DIM?",
+              a: "DIM is the company and the wider ecosystem. DIM ELITE is a flagship offering within it.",
+            },
+            {
+              q: "What is included?",
+              a: (
+                <>
+                  See the list above — each item shows whether it is available now, in beta or in
+                  development.
+                </>
+              ),
+            },
+            {
+              q: "How does beta access work?",
+              a: "The first 1,000 eligible members get free access throughout the beta. There is no fixed end date, and we don't promise free access beyond the beta period.",
+            },
+            {
+              q: "Which features are available now?",
+              a: "Learning Hub, AI Tools Directory, Community, career development, Build Hub, Creator Hub and achievements. The marketplace, events and opportunities are in development.",
+            },
+            {
+              q: "How do I access my account?",
+              a: (
+                <>
+                  Use{" "}
+                  <Link to="/auth" search={{ mode: "signin" }} className="text-primary underline">
+                    Sign In
+                  </Link>{" "}
+                  with the email or Google account you joined with.
+                </>
+              ),
+            },
+            {
+              q: "Where can I find help?",
+              a: (
+                <>
+                  Send us a message through the{" "}
+                  <Link to="/contact" className="text-primary underline">
+                    contact page
+                  </Link>
+                  , or share feedback in the app's beta feedback centre.
+                </>
+              ),
+            },
           ]}
         />
       </Section>

@@ -4,7 +4,15 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { COMPANY, CONTACT, ECOSYSTEM, SOCIALS, TAGLINE, WHATSAPP_DISPLAY, WHATSAPP_LINK } from "@/lib/site";
+import {
+  COMPANY,
+  CONTACT,
+  ECOSYSTEM,
+  SOCIALS,
+  TAGLINE,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_LINK,
+} from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type NavLink = { label: string; to: string };
@@ -55,10 +63,20 @@ function WhatsAppButton() {
 export function Wordmark({ inverted = false }: { inverted?: boolean }) {
   return (
     <span className="flex flex-col leading-none">
-      <span className={cn("font-display text-base font-extrabold tracking-[0.18em]", inverted ? "text-ink-foreground" : "text-foreground")}>
+      <span
+        className={cn(
+          "font-display text-base font-extrabold tracking-[0.18em]",
+          inverted ? "text-ink-foreground" : "text-foreground",
+        )}
+      >
         DIM<span className="text-primary">.</span>
       </span>
-      <span className={cn("mt-1 text-[10px] font-semibold uppercase tracking-[0.14em]", inverted ? "text-ink-foreground/70" : "text-muted-foreground")}>
+      <span
+        className={cn(
+          "mt-1 text-[10px] font-semibold uppercase tracking-[0.14em]",
+          inverted ? "text-ink-foreground/70" : "text-muted-foreground",
+        )}
+      >
         {COMPANY}
       </span>
     </span>
@@ -86,9 +104,14 @@ function AccountActions({ signedIn, stacked = false }: { signedIn: boolean; stac
   return (
     <div className={cn("flex items-center gap-2", stacked && "flex-col items-stretch")}>
       <Button asChild variant="ghost" className={cn(stacked && "w-full border border-border")}>
-        <Link to="/auth" search={{ mode: "signin" }}>Sign In</Link>
+        <Link to="/auth" search={{ mode: "signin" }}>
+          Sign In
+        </Link>
       </Button>
-      <Button asChild className={cn("bg-ember text-primary-foreground shadow-glow", stacked && "w-full")}>
+      <Button
+        asChild
+        className={cn("bg-ember text-primary-foreground shadow-glow", stacked && "w-full")}
+      >
         <Link to="/auth">Join DIM</Link>
       </Button>
     </div>
@@ -108,7 +131,8 @@ function SiteHeader() {
     };
   }, [open]);
 
-  const isActive = (to: string) => (to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`));
+  const isActive = (to: string) =>
+    to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
 
   return (
     <>
@@ -130,13 +154,19 @@ function SiteHeader() {
                     )}
                   >
                     {item.label}
-                    <ChevronDown className="size-3.5 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" aria-hidden />
+                    <ChevronDown
+                      className="size-3.5 transition-transform group-focus-within:rotate-180 group-hover:rotate-180"
+                      aria-hidden
+                    />
                   </Link>
                   <div className="invisible absolute left-0 top-full w-64 pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                     <ul className="rounded-2xl border border-border bg-popover p-2 shadow-lift">
                       {item.children.map((c) => (
                         <li key={c.to}>
-                          <Link to={c.to} className="block rounded-xl px-3 py-2 text-sm hover:bg-muted focus-visible:bg-muted">
+                          <Link
+                            to={c.to}
+                            className="block rounded-xl px-3 py-2 text-sm hover:bg-muted focus-visible:bg-muted"
+                          >
                             {c.label}
                           </Link>
                         </li>
@@ -178,7 +208,10 @@ function SiteHeader() {
       </header>
 
       {open ? (
-        <div id="site-mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-background px-4 pb-10 pt-4 lg:hidden">
+        <div
+          id="site-mobile-menu"
+          className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-background px-4 pb-10 pt-4 lg:hidden"
+        >
           <nav aria-label="Mobile" className="divide-y divide-border">
             {NAV.map((item) => (
               <div key={item.to} className="py-1">
@@ -196,7 +229,11 @@ function SiteHeader() {
                   <ul className="ml-3 border-l border-border pl-3">
                     {item.children.slice(1).map((c) => (
                       <li key={c.to}>
-                        <Link to={c.to} onClick={() => setOpen(false)} className="block px-2 py-2 text-sm text-muted-foreground hover:text-foreground">
+                        <Link
+                          to={c.to}
+                          onClick={() => setOpen(false)}
+                          className="block px-2 py-2 text-sm text-muted-foreground hover:text-foreground"
+                        >
                           {c.label}
                         </Link>
                       </li>
@@ -206,7 +243,11 @@ function SiteHeader() {
               </div>
             ))}
             <div className="py-1">
-              <Link to="/contact" onClick={() => setOpen(false)} className="block px-2 py-3 text-lg font-semibold text-foreground">
+              <Link
+                to="/contact"
+                onClick={() => setOpen(false)}
+                className="block px-2 py-3 text-lg font-semibold text-foreground"
+              >
                 Contact
               </Link>
             </div>
@@ -223,7 +264,10 @@ function SiteHeader() {
 const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
   {
     title: "Explore",
-    links: [{ label: "The ecosystem", to: "/explore" }, ...ECOSYSTEM.slice(0, 5).map((a) => ({ label: a.name, to: `/explore/${a.slug}` }))],
+    links: [
+      { label: "The ecosystem", to: "/explore" },
+      ...ECOSYSTEM.slice(0, 5).map((a) => ({ label: a.name, to: `/explore/${a.slug}` })),
+    ],
   },
   {
     title: "DIM",
@@ -256,11 +300,17 @@ function SiteFooter() {
           <Wordmark inverted />
           <p className="mt-4 font-display text-lg font-bold text-ember">{TAGLINE}</p>
           <p className="mt-3 max-w-sm text-sm text-ink-foreground/75">
-            One account for learning, AI tools, community and career development — built for people starting from any level.
+            One account for learning, AI tools, community and career development — built for people
+            starting from any level.
           </p>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
-              <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 underline underline-offset-4">
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 underline underline-offset-4"
+              >
                 <WhatsAppIcon className="size-4" /> WhatsApp {WHATSAPP_DISPLAY}
               </a>
             </li>
@@ -282,7 +332,12 @@ function SiteFooter() {
             <ul className="mt-4 flex flex-wrap gap-3 text-sm">
               {SOCIALS.map((s) => (
                 <li key={s.href}>
-                  <a href={s.href} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline underline-offset-4"
+                  >
                     {s.label}
                   </a>
                 </li>
@@ -292,11 +347,16 @@ function SiteFooter() {
         </div>
         {FOOTER_COLUMNS.map((col) => (
           <div key={col.title}>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-foreground/60">{col.title}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-foreground/60">
+              {col.title}
+            </p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {col.links.map((l) => (
                 <li key={l.label}>
-                  <a href={l.to} className="text-ink-foreground/85 hover:text-ink-foreground hover:underline">
+                  <a
+                    href={l.to}
+                    className="text-ink-foreground/85 hover:text-ink-foreground hover:underline"
+                  >
                     {l.label}
                   </a>
                 </li>
@@ -317,7 +377,10 @@ function SiteFooter() {
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
         Skip to content
       </a>
       <SiteHeader />

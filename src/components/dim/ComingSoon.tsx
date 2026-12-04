@@ -58,8 +58,8 @@ export function ComingSoon({
 
         <div className="px-6 py-8 sm:px-10">
           <p className="text-muted-foreground">
-            We're building this experience as part of the DIM ecosystem. As an Elite Founding Member,
-            you'll be among the first to access it when it launches.
+            We're building this experience as part of the DIM ecosystem. As an Elite Founding
+            Member, you'll be among the first to access it when it launches.
           </p>
 
           <ul className="mt-6 grid gap-2 sm:grid-cols-2">

@@ -43,7 +43,7 @@ function Inbox() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
 
-  const inbox = useQuery({
+  const inbox = useQuery<{ conversations: Conversation[]; requests: Request[] }>({
     queryKey: ["inbox", userId],
     enabled: !!userId,
     queryFn: async () => {
@@ -80,7 +80,7 @@ function Inbox() {
           .or(`sender_id.eq.${userId},recipient_id.eq.${userId}`)
           .order("created_at", { ascending: false }),
       ]);
-      const names = new Map(
+      const names = new Map<string, string>(
         (profiles ?? []).map((profile: any) => [profile.id, profile.full_name ?? "DIM member"]),
       );
       const latest = new Map<string, any>();
@@ -112,7 +112,7 @@ function Inbox() {
       const { data: requestProfiles } = requestSenderIds.length
         ? await db.from("profiles").select("id, full_name").in("id", requestSenderIds)
         : { data: [] };
-      const requestNames = new Map(
+      const requestNames = new Map<string, string>(
         (requestProfiles ?? []).map((profile: any) => [
           profile.id,
           profile.full_name ?? "DIM member",

@@ -36,7 +36,7 @@ type ActivityPost = {
   media_type: string | null;
   media_path: string | null;
   space_slug: string | null;
-  mediaUrl?: string;
+  mediaUrl?: string | undefined;
 };
 type ActivityComment = { id: string; post_id: string; body: string; created_at: string };
 type Request = {
@@ -54,6 +54,7 @@ function ActivityPage() {
     queryKey: ["my-activity", userId],
     enabled: !!userId,
     queryFn: async () => {
+      if (!userId) throw new Error("Not signed in");
       const [postsRes, commentsRes, likesRes, followsRes, requestsRes] = await Promise.all([
         supabase
           .from("posts")

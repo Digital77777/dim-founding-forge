@@ -56,8 +56,6 @@ export function HubPage({
         </>
       )}
 
-
-
       {(d?.courses ?? []).length > 0 ? (
         <section className="mt-8">
           <h2 className="font-display text-lg font-bold">Learning for this hub</h2>

@@ -19,7 +19,8 @@ export const Route = createFileRoute("/_authenticated/build")({
       { title: "Build Hub — DIM Elite" },
       {
         name: "description",
-        content: "Turn learning into proof: capture projects, tools used and outcomes in your DIM portfolio.",
+        content:
+          "Turn learning into proof: capture projects, tools used and outcomes in your DIM portfolio.",
       },
       { property: "og:title", content: "Build Hub — DIM Elite" },
       { property: "og:description", content: "Create projects and build your DIM portfolio." },
@@ -31,7 +32,8 @@ export const Route = createFileRoute("/_authenticated/build")({
 const TEMPLATES = [
   {
     title: "AI content system",
-    summary: "Plan, write and schedule a week of content using an AI writing tool and a design tool.",
+    summary:
+      "Plan, write and schedule a week of content using an AI writing tool and a design tool.",
   },
   {
     title: "Short-form video series",
@@ -159,9 +161,7 @@ function BuildHub() {
                 {p.status.replace("_", " ")}
               </p>
               <h3 className="mt-1 font-display font-bold">{p.title}</h3>
-              {p.summary ? (
-                <p className="mt-1 text-sm text-muted-foreground">{p.summary}</p>
-              ) : null}
+              {p.summary ? <p className="mt-1 text-sm text-muted-foreground">{p.summary}</p> : null}
               <div className="mt-4 flex gap-2">
                 <Button size="sm" variant="outline" onClick={() => setStatus(p.id, "in_progress")}>
                   In progress

@@ -38,10 +38,18 @@ function Explore() {
         const areas = ECOSYSTEM.filter((a) => a.stage === stage);
         if (!areas.length) return null;
         return (
-          <Section key={stage} tone={i % 2 ? "surface" : "default"} eyebrow={`0${i + 1} · ${stage}`} title={stageTitle(stage)}>
+          <Section
+            key={stage}
+            tone={i % 2 ? "surface" : "default"}
+            eyebrow={`0${i + 1} · ${stage}`}
+            title={stageTitle(stage)}
+          >
             <ul className="grid gap-4 md:grid-cols-2">
               {areas.map((a) => (
-                <li key={a.slug} className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-lift">
+                <li
+                  key={a.slug}
+                  className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-lift"
+                >
                   <StatusBadge status={a.status} className="self-start" />
                   <h3 className="mt-4 font-display text-2xl font-bold">{a.name}</h3>
                   <p className="mt-2 flex-1 text-muted-foreground">{a.summary}</p>
@@ -53,7 +61,10 @@ function Explore() {
         );
       })}
 
-      <CtaBand title="Ready to explore?" body="Create a free DIM account to use the features marked Available now.">
+      <CtaBand
+        title="Ready to explore?"
+        body="Create a free DIM account to use the features marked Available now."
+      >
         <Button asChild size="lg" className="bg-ember text-primary-foreground">
           <Link to="/auth">Join DIM</Link>
         </Button>

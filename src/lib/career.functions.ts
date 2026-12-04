@@ -10,7 +10,11 @@ export const generateRoadmap = createServerFn({ method: "POST" })
 
     const [planRes, profileRes, projectsRes] = await Promise.all([
       supabase.from("career_plans").select("*").eq("user_id", userId).maybeSingle(),
-      supabase.from("profiles").select("skills, certifications, headline, industry").eq("id", userId).maybeSingle(),
+      supabase
+        .from("profiles")
+        .select("skills, certifications, headline, industry")
+        .eq("id", userId)
+        .maybeSingle(),
       supabase.from("projects").select("title, summary, tools").eq("user_id", userId).limit(10),
     ]);
     const plan = planRes.data;
@@ -40,7 +44,8 @@ export const generateRoadmap = createServerFn({ method: "POST" })
       await supabase.from("career_milestones").delete().eq("user_id", userId);
       return { ok: true as const, roadmap };
     } catch (err) {
-      const message = err instanceof GatewayError ? err.message : "Something went wrong creating your roadmap.";
+      const message =
+        err instanceof GatewayError ? err.message : "Something went wrong creating your roadmap.";
       console.error("roadmap generation failed", err);
       return { ok: false as const, error: message };
     }

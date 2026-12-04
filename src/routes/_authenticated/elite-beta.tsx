@@ -35,8 +35,14 @@ function EliteBeta() {
     queryKey: ["feedback", userId],
     queryFn: async () => {
       const [items, myVotes, voteCounts] = await Promise.all([
-        supabase.from("feedback_items").select("*").order("created_at", { ascending: false }).limit(60),
-        userId ? supabase.from("feedback_votes").select("item_id").eq("user_id", userId) : Promise.resolve({ data: [] }),
+        supabase
+          .from("feedback_items")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(60),
+        userId
+          ? supabase.from("feedback_votes").select("item_id").eq("user_id", userId)
+          : Promise.resolve({ data: [] }),
         supabase.from("feedback_vote_counts").select("item_id, vote_count"),
       ]);
       return {
@@ -98,7 +104,9 @@ function EliteBeta() {
               onClick={() => setType(t)}
               className={cn(
                 "rounded-full border px-3 py-1.5 text-xs font-semibold capitalize",
-                type === t ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted",
+                type === t
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "border-border hover:bg-muted",
               )}
             >
               {t}
@@ -145,7 +153,9 @@ function EliteBeta() {
                   )}
                 >
                   <ChevronUp className="size-4" />
-                  <span className="text-xs font-bold tabular-nums">{data.data?.voteCounts.get(item.id) ?? 0}</span>
+                  <span className="text-xs font-bold tabular-nums">
+                    {data.data?.voteCounts.get(item.id) ?? 0}
+                  </span>
                 </button>
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">

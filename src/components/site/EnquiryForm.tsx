@@ -11,7 +11,13 @@ import { ENQUIRY_TYPES } from "@/lib/site";
 
 type Errors = Partial<Record<"name" | "email" | "enquiryType" | "message" | "form", string>>;
 
-export function EnquiryForm({ defaultType, sourcePage }: { defaultType?: (typeof ENQUIRY_TYPES)[number]; sourcePage: string }) {
+export function EnquiryForm({
+  defaultType,
+  sourcePage,
+}: {
+  defaultType?: (typeof ENQUIRY_TYPES)[number];
+  sourcePage: string;
+}) {
   const send = useServerFn(submitEnquiry);
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [errors, setErrors] = useState<Errors>({});
@@ -33,7 +39,8 @@ export function EnquiryForm({ defaultType, sourcePage }: { defaultType?: (typeof
       const next: Errors = {};
       for (const issue of parsed.error.issues) {
         const key = issue.path[0] as keyof Errors;
-        if (key && !next[key]) next[key] = key === "enquiryType" ? "Please choose an enquiry type." : issue.message;
+        if (key && !next[key])
+          next[key] = key === "enquiryType" ? "Please choose an enquiry type." : issue.message;
       }
       if (payload.website) next.form = "Your enquiry couldn't be sent.";
       setErrors(next);
@@ -49,7 +56,9 @@ export function EnquiryForm({ defaultType, sourcePage }: { defaultType?: (typeof
       }
       setErrors({ form: res.error });
     } catch {
-      setErrors({ form: "We couldn't send your enquiry. Please check your connection and try again." });
+      setErrors({
+        form: "We couldn't send your enquiry. Please check your connection and try again.",
+      });
     }
     setState("idle");
   }
@@ -58,8 +67,12 @@ export function EnquiryForm({ defaultType, sourcePage }: { defaultType?: (typeof
     return (
       <div role="status" className="rounded-2xl border border-accent/40 bg-accent/10 p-6">
         <CheckCircle2 className="size-6 text-accent" aria-hidden />
-        <p className="mt-3 font-display text-xl font-bold">Thank you — your enquiry has been received.</p>
-        <p className="mt-2 text-sm text-muted-foreground">The DIM team will review it and reply to the email address you provided.</p>
+        <p className="mt-3 font-display text-xl font-bold">
+          Thank you — your enquiry has been received.
+        </p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          The DIM team will review it and reply to the email address you provided.
+        </p>
       </div>
     );
   }
@@ -72,23 +85,47 @@ export function EnquiryForm({ defaultType, sourcePage }: { defaultType?: (typeof
     ) : null;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-2xl border border-border bg-card p-5 shadow-lift sm:p-7">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="space-y-5 rounded-2xl border border-border bg-card p-5 shadow-lift sm:p-7"
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <Label htmlFor="name">Name</Label>
-          <Input id="name" name="name" autoComplete="name" className="mt-1.5" aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} />
+          <Input
+            id="name"
+            name="name"
+            autoComplete="name"
+            className="mt-1.5"
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? "name-error" : undefined}
+          />
           {err("name")}
         </div>
         <div>
           <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" autoComplete="email" className="mt-1.5" aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} />
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            className="mt-1.5"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "email-error" : undefined}
+          />
           {err("email")}
         </div>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <Label htmlFor="organisation">Organisation (optional)</Label>
-          <Input id="organisation" name="organisation" autoComplete="organization" className="mt-1.5" />
+          <Input
+            id="organisation"
+            name="organisation"
+            autoComplete="organization"
+            className="mt-1.5"
+          />
         </div>
         <div>
           <Label htmlFor="enquiryType">Enquiry type</Label>
@@ -113,7 +150,14 @@ export function EnquiryForm({ defaultType, sourcePage }: { defaultType?: (typeof
       </div>
       <div>
         <Label htmlFor="message">Message</Label>
-        <Textarea id="message" name="message" rows={5} className="mt-1.5" aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} />
+        <Textarea
+          id="message"
+          name="message"
+          rows={5}
+          className="mt-1.5"
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "message-error" : undefined}
+        />
         {err("message")}
       </div>
       <div className="hidden" aria-hidden>
@@ -126,7 +170,12 @@ export function EnquiryForm({ defaultType, sourcePage }: { defaultType?: (typeof
         </p>
       ) : null}
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" size="lg" disabled={state === "sending"} className="bg-ember text-primary-foreground shadow-glow">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={state === "sending"}
+          className="bg-ember text-primary-foreground shadow-glow"
+        >
           {state === "sending" ? (
             <>
               <Loader2 className="size-4 animate-spin" aria-hidden /> Sending…
@@ -135,7 +184,9 @@ export function EnquiryForm({ defaultType, sourcePage }: { defaultType?: (typeof
             "Send enquiry"
           )}
         </Button>
-        <p className="text-xs text-muted-foreground">We use your details only to respond to this enquiry.</p>
+        <p className="text-xs text-muted-foreground">
+          We use your details only to respond to this enquiry.
+        </p>
       </div>
     </form>
   );

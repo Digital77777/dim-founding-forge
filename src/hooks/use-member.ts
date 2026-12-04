@@ -68,7 +68,10 @@ export function useMember() {
       const [profileRes, memberRes, achievementRes] = await Promise.all([
         supabase.from("profiles").select("*").eq("id", userId!).maybeSingle(),
         supabase.from("elite_members").select("*").eq("user_id", userId!).maybeSingle(),
-        supabase.from("member_achievements").select("achievement_code, earned_at").eq("user_id", userId!),
+        supabase
+          .from("member_achievements")
+          .select("achievement_code, earned_at")
+          .eq("user_id", userId!),
       ]);
       return {
         profile: (profileRes.data as Profile | null) ?? null,
@@ -95,7 +98,8 @@ export function useInvalidateMember() {
 }
 
 export function firstName(profile: Profile | null, user: User | null) {
-  const name = profile?.full_name ?? (user?.user_metadata?.["full_name"] as string | undefined) ?? "";
+  const name =
+    profile?.full_name ?? (user?.user_metadata?.["full_name"] as string | undefined) ?? "";
   return name.trim().split(" ")[0] || "there";
 }
 
