@@ -6,7 +6,8 @@ import { toast } from "sonner";
 
 import { AppShell } from "@/components/dim/AppShell";
 import { PageHeader } from "@/components/dim/PageHeader";
-import { FoundingBadge, foundingLabel } from "@/components/dim/FoundingBadge";
+import { FoundingBadge } from "@/components/dim/FoundingBadge";
+import { foundingLabel } from "@/lib/dim";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";

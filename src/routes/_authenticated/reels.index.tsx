@@ -18,7 +18,8 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 
-import { initials, timeAgo, type PostAuthor } from "@/components/dim/CommunityPost";
+import type { PostAuthor } from "@/components/dim/CommunityPost";
+import { initials, timeAgo } from "@/lib/community-format";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -571,7 +572,7 @@ function Reels() {
     },
   });
 
-  const all = data.data?.reels ?? [];
+  const all = useMemo(() => data.data?.reels ?? [], [data.data?.reels]);
   const canLoadMore = all.length === (reelsPage + 1) * 60;
 
   useEffect(() => {
