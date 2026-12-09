@@ -2,6 +2,11 @@
 
 export const FOUNDING_CAP = 1000;
 
+export function foundingLabel(number?: number | null) {
+  if (typeof number !== "number") return null;
+  return `#${String(number).padStart(4, "0")} / ${FOUNDING_CAP}`;
+}
+
 export const BETA_AVAILABILITY =
   "Elite Beta is currently available to the first 1,000 founding members.";
 

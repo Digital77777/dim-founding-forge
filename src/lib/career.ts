@@ -146,12 +146,7 @@ export const CAREER_FEATURES: CareerFeature[] = [
     name: "Career Community",
     description:
       "Connect with people pursuing professional growth through a dedicated career-focused community.",
-    helps: [
-      "Ask career questions",
-      "Share experiences",
-      "Discover resources",
-      "Learn with others",
-    ],
+    helps: ["Ask career questions", "Share experiences", "Discover resources", "Learn with others"],
     cta: { label: "Join Career Community", to: "/community" },
   },
   {
@@ -216,12 +211,7 @@ export const CAREER_FEATURES: CareerFeature[] = [
     name: "Career Progress Tracking",
     description:
       "Track development across skills, learning, projects, certifications and career preparation.",
-    helps: [
-      "Make progress visible",
-      "See accomplishments",
-      "Spot gaps",
-      "Stay focused",
-    ],
+    helps: ["Make progress visible", "See accomplishments", "Spot gaps", "Stay focused"],
     cta: { label: "View My Progress", to: "/progress" },
   },
   {
@@ -241,8 +231,7 @@ export const CAREER_FEATURES: CareerFeature[] = [
     n: "17",
     icon: "calendar-days",
     name: "Workshops & Events",
-    description:
-      "Access career-focused workshops, webinars, sessions and events when available.",
+    description: "Access career-focused workshops, webinars, sessions and events when available.",
     helps: [
       "Learn beyond courses",
       "Meet professionals",

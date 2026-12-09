@@ -17,11 +17,26 @@ export const Route = createFileRoute("/society")({
 });
 
 const WAYS = [
-  ["Learn from one another", "Ask questions, share what's working and learn faster with peers in topic spaces."],
-  ["Discover useful tools", "Members share the AI tools that actually help with their studies, work and creative projects."],
-  ["Share knowledge and experience", "Post wins, lessons, photos, videos and reels about what you're learning and building."],
-  ["Find activities and opportunities", "Community events and opportunity listings are being developed and will appear here as they launch."],
-  ["Bring your community in", "Student societies and other groups can explore taking part in the wider DIM ecosystem."],
+  [
+    "Learn from one another",
+    "Ask questions, share what's working and learn faster with peers in topic spaces.",
+  ],
+  [
+    "Discover useful tools",
+    "Members share the AI tools that actually help with their studies, work and creative projects.",
+  ],
+  [
+    "Share knowledge and experience",
+    "Post wins, lessons, photos, videos and reels about what you're learning and building.",
+  ],
+  [
+    "Find activities and opportunities",
+    "Community events and opportunity listings are being developed and will appear here as they launch.",
+  ],
+  [
+    "Bring your community in",
+    "Student societies and other groups can explore taking part in the wider DIM ecosystem.",
+  ],
 ];
 
 function Society() {
@@ -40,7 +55,11 @@ function Society() {
         </Button>
       </PageHero>
 
-      <Section eyebrow="Why community matters" title="People learn faster together" intro="AI changes quickly. Having people to compare notes with makes it easier to keep up, stay motivated and turn learning into real progress.">
+      <Section
+        eyebrow="Why community matters"
+        title="People learn faster together"
+        intro="AI changes quickly. Having people to compare notes with makes it easier to keep up, stay motivated and turn learning into real progress."
+      >
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {WAYS.map(([t, d]) => (
             <li key={t} className="rounded-2xl border border-border bg-card p-6">
@@ -55,9 +74,10 @@ function Society() {
         <div className="max-w-3xl rounded-2xl border border-border bg-card p-6">
           <StatusBadge status="development" />
           <p className="mt-4 text-muted-foreground">
-            DIM Society at UCT is a student community-building initiative that aims to bring practical AI learning, useful
-            tools and peer connection to students. It is a DIM community initiative and is not an official programme of
-            the University of Cape Town. We'll share progress here as it is confirmed.
+            DIM Society at UCT is a student community-building initiative that aims to bring
+            practical AI learning, useful tools and peer connection to students. It is a DIM
+            community initiative and is not an official programme of the University of Cape Town.
+            We'll share progress here as it is confirmed.
           </p>
           <Button asChild variant="outline" className="mt-5">
             <Link to="/contact">Ask about getting involved</Link>
@@ -65,7 +85,10 @@ function Society() {
         </div>
       </Section>
 
-      <CtaBand title="Your community is waiting." body="Create a free DIM account to join the discussion spaces today.">
+      <CtaBand
+        title="Your community is waiting."
+        body="Create a free DIM account to join the discussion spaces today."
+      >
         <Button asChild size="lg" className="bg-ember text-primary-foreground">
           <Link to="/auth">Join DIM</Link>
         </Button>

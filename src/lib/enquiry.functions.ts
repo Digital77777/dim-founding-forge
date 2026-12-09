@@ -8,7 +8,11 @@ export const enquirySchema = z.object({
   email: z.string().trim().email("Please enter a valid email address.").max(200),
   organisation: z.string().trim().max(160).optional().default(""),
   enquiryType: z.enum(ENQUIRY_TYPES),
-  message: z.string().trim().min(10, "Please tell us a little more (at least 10 characters).").max(4000),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Please tell us a little more (at least 10 characters).")
+    .max(4000),
   sourcePage: z.string().max(120).optional().default(""),
   /** Honeypot: real visitors never fill this hidden field. */
   website: z.string().max(0).optional().default(""),
@@ -30,7 +34,10 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       .eq("email", email)
       .gte("created_at", since);
     if ((count ?? 0) >= 3) {
-      return { ok: false as const, error: "You've sent several enquiries recently. Please try again later." };
+      return {
+        ok: false as const,
+        error: "You've sent several enquiries recently. Please try again later.",
+      };
     }
 
     const { error } = await supabaseAdmin.from("enquiries").insert({

@@ -39,7 +39,8 @@ export const STATUS_LABEL: Record<Status, string> = {
   planned: "Planned",
 };
 
-export type AreaSlug = "learning" | "ai-tools" | "community" | "career" | "build" | "creator" | "marketplace";
+export type AreaSlug =
+  "learning" | "ai-tools" | "community" | "career" | "build" | "creator" | "marketplace";
 
 export type EcosystemArea = {
   slug: AreaSlug;
@@ -61,9 +62,15 @@ export const ECOSYSTEM: EcosystemArea[] = [
     name: "Learning Hub",
     stage: "Learn",
     status: "available",
-    summary: "Courses and resources on AI fundamentals and practical digital skills, organised so you can learn at your own pace.",
-    problem: "AI learning is scattered across videos, threads and paid courses, and it is hard to know where to start.",
-    audience: ["Students", "People exploring AI for the first time", "Professionals adding AI to their work"],
+    summary:
+      "Courses and resources on AI fundamentals and practical digital skills, organised so you can learn at your own pace.",
+    problem:
+      "AI learning is scattered across videos, threads and paid courses, and it is hard to know where to start.",
+    audience: [
+      "Students",
+      "People exploring AI for the first time",
+      "Professionals adding AI to their work",
+    ],
     benefits: [
       "Structured courses with lessons you can track",
       "Resources grouped by DIM area — learn, build, career, creator",
@@ -77,8 +84,10 @@ export const ECOSYSTEM: EcosystemArea[] = [
     name: "AI Tools Directory",
     stage: "Learn",
     status: "available",
-    summary: "A curated directory of AI tools, grouped by what they help you do — studying, writing, design, research, work and more.",
-    problem: "There are thousands of AI tools and little guidance on which ones are useful for your goals.",
+    summary:
+      "A curated directory of AI tools, grouped by what they help you do — studying, writing, design, research, work and more.",
+    problem:
+      "There are thousands of AI tools and little guidance on which ones are useful for your goals.",
     audience: ["Students", "Creators", "Early-career professionals"],
     benefits: [
       "Browse tools by category and use case",
@@ -93,8 +102,10 @@ export const ECOSYSTEM: EcosystemArea[] = [
     name: "Community",
     stage: "Connect",
     status: "available",
-    summary: "Discussion spaces, photo and video posts, reels and a member directory where DIM members learn alongside each other.",
-    problem: "Learning alone is slow. People grow faster when they can share questions, wins and work with others.",
+    summary:
+      "Discussion spaces, photo and video posts, reels and a member directory where DIM members learn alongside each other.",
+    problem:
+      "Learning alone is slow. People grow faster when they can share questions, wins and work with others.",
     audience: ["Every DIM member", "Student communities", "Creators sharing their work"],
     benefits: [
       "Topic spaces for learning, building, careers and creating",
@@ -109,8 +120,10 @@ export const ECOSYSTEM: EcosystemArea[] = [
     name: "Career Development",
     stage: "Grow",
     status: "available",
-    summary: "Set a career goal and get an AI-generated roadmap with milestones you can tick off, plus career learning resources.",
-    problem: "Many people know they want to work with AI but have no clear path from where they are today.",
+    summary:
+      "Set a career goal and get an AI-generated roadmap with milestones you can tick off, plus career learning resources.",
+    problem:
+      "Many people know they want to work with AI but have no clear path from where they are today.",
     audience: ["Students and graduates", "Early-career professionals", "Career changers"],
     benefits: [
       "Guided career goal setup",
@@ -125,10 +138,15 @@ export const ECOSYSTEM: EcosystemArea[] = [
     name: "Build & Portfolio",
     stage: "Build",
     status: "available",
-    summary: "Record the projects you create with AI and present them in a shareable DIM portfolio.",
+    summary:
+      "Record the projects you create with AI and present them in a shareable DIM portfolio.",
     problem: "Skills are hard to prove without evidence of what you have actually made.",
     audience: ["Learners applying new skills", "Job seekers", "Freelancers"],
-    benefits: ["Log projects and the tools you used", "Choose which projects are public", "A portfolio you can share"],
+    benefits: [
+      "Log projects and the tools you used",
+      "Choose which projects are public",
+      "A portfolio you can share",
+    ],
     appPath: "/build",
     cta: "Start building",
   },
@@ -137,7 +155,8 @@ export const ECOSYSTEM: EcosystemArea[] = [
     name: "Creator Hub",
     stage: "Earn",
     status: "available",
-    summary: "Creator learning and resources for people producing content and digital products with AI.",
+    summary:
+      "Creator learning and resources for people producing content and digital products with AI.",
     problem: "Creators need practical guidance on using AI well, not just lists of tools.",
     audience: ["Content creators", "Freelancers", "Aspiring digital entrepreneurs"],
     benefits: ["Creator-focused courses and resources", "Connects to the community and Build Hub"],
@@ -149,10 +168,15 @@ export const ECOSYSTEM: EcosystemArea[] = [
     name: "Marketplace",
     stage: "Earn",
     status: "development",
-    summary: "A planned space for DIM members to offer and discover digital products, services, templates and freelance work.",
-    problem: "Creators and freelancers need a trusted place to share what they make with people who need it.",
+    summary:
+      "A planned space for DIM members to offer and discover digital products, services, templates and freelance work.",
+    problem:
+      "Creators and freelancers need a trusted place to share what they make with people who need it.",
     audience: ["Creators and freelancers", "People looking for digital products and services"],
-    benefits: ["Planned: list digital products and services", "Planned: discover work from the DIM community"],
+    benefits: [
+      "Planned: list digital products and services",
+      "Planned: discover work from the DIM community",
+    ],
     appPath: "/marketplace",
     cta: "See marketplace plans",
   },
@@ -163,12 +187,42 @@ export const findArea = (slug: string) => ECOSYSTEM.find((a) => a.slug === slug)
 export type Audience = { title: string; body: string; to: string; cta: string };
 
 export const AUDIENCES: Audience[] = [
-  { title: "Students and learners", body: "Explore AI tools for your studies, build practical skills and learn with peers.", to: "/explore/learning", cta: "Start learning" },
-  { title: "Early-career professionals", body: "Set a career goal, follow a personal roadmap and show your work in a portfolio.", to: "/explore/career", cta: "Explore careers" },
-  { title: "Creators and freelancers", body: "Use AI in your creative work, share it with the community and follow the marketplace as it develops.", to: "/explore/creator", cta: "For creators" },
-  { title: "Universities and student communities", body: "Explore ways to bring practical AI awareness and community to students.", to: "/organisations", cta: "Partner with DIM" },
-  { title: "Businesses and organisations", body: "Talk to us about digital intelligence, AI adoption and skills.", to: "/organisations", cta: "Start a conversation" },
-  { title: "AI tool providers and opportunity partners", body: "Explore how your tool or opportunity could reach the DIM community.", to: "/organisations", cta: "Enquire" },
+  {
+    title: "Students and learners",
+    body: "Explore AI tools for your studies, build practical skills and learn with peers.",
+    to: "/explore/learning",
+    cta: "Start learning",
+  },
+  {
+    title: "Early-career professionals",
+    body: "Set a career goal, follow a personal roadmap and show your work in a portfolio.",
+    to: "/explore/career",
+    cta: "Explore careers",
+  },
+  {
+    title: "Creators and freelancers",
+    body: "Use AI in your creative work, share it with the community and follow the marketplace as it develops.",
+    to: "/explore/creator",
+    cta: "For creators",
+  },
+  {
+    title: "Universities and student communities",
+    body: "Explore ways to bring practical AI awareness and community to students.",
+    to: "/organisations",
+    cta: "Partner with DIM",
+  },
+  {
+    title: "Businesses and organisations",
+    body: "Talk to us about digital intelligence, AI adoption and skills.",
+    to: "/organisations",
+    cta: "Start a conversation",
+  },
+  {
+    title: "AI tool providers and opportunity partners",
+    body: "Explore how your tool or opportunity could reach the DIM community.",
+    to: "/organisations",
+    cta: "Enquire",
+  },
 ];
 
 export const ENQUIRY_TYPES = [

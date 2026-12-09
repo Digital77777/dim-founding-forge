@@ -285,7 +285,7 @@ type DirectoryTool = {
   slug: string;
   name: string;
   category: string;
-  tagline: string;
+  tagline: string | null;
   skill_level?: string | null;
   pricing?: string | null;
 };

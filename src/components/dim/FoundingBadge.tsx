@@ -35,8 +35,3 @@ export function FoundingBadge({
     </span>
   );
 }
-
-export function foundingLabel(number?: number | null) {
-  if (typeof number !== "number") return null;
-  return `#${String(number).padStart(4, "0")} / ${FOUNDING_CAP}`;
-}

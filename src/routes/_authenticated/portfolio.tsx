@@ -21,7 +21,11 @@ function Portfolio() {
     enabled: !!userId,
     queryFn: async () => {
       const [projects, courses] = await Promise.all([
-        supabase.from("projects").select("*").eq("user_id", userId!).order("created_at", { ascending: false }),
+        supabase
+          .from("projects")
+          .select("*")
+          .eq("user_id", userId!)
+          .order("created_at", { ascending: false }),
         supabase
           .from("enrollments")
           .select("course_slug, completed_at")
@@ -37,7 +41,9 @@ function Portfolio() {
       <PageHeader
         eyebrow="My Portfolio"
         title={profile?.full_name ?? "Your portfolio"}
-        description={profile?.headline ?? "Projects, completed courses and achievements in one shareable view."}
+        description={
+          profile?.headline ?? "Projects, completed courses and achievements in one shareable view."
+        }
         actions={
           <Button variant="outline" asChild>
             <Link to="/profile">Edit profile</Link>
@@ -60,7 +66,10 @@ function Portfolio() {
       {(profile?.skills ?? []).length > 0 ? (
         <div className="mt-6 flex flex-wrap gap-2">
           {(profile?.skills ?? []).map((s) => (
-            <span key={s} className="rounded-full border border-border px-3 py-1 text-xs font-semibold">
+            <span
+              key={s}
+              className="rounded-full border border-border px-3 py-1 text-xs font-semibold"
+            >
               {s}
             </span>
           ))}

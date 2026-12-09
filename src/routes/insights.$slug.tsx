@@ -14,11 +14,19 @@ export const Route = createFileRoute("/insights/$slug")({
   },
   head: ({ loaderData, params }) =>
     loaderData
-      ? pageHead(`/insights/${params.slug}`, `${loaderData.title} — DIM Insights`, loaderData.excerpt)
+      ? pageHead(
+          `/insights/${params.slug}`,
+          `${loaderData.title} — DIM Insights`,
+          loaderData.excerpt,
+        )
       : { meta: [{ title: "Unavailable — DIM Insights" }, { name: "robots", content: "noindex" }] },
   notFoundComponent: () => (
     <SiteLayout>
-      <PageHero eyebrow="Insights" title="Article not found" intro="It may have moved or been removed.">
+      <PageHero
+        eyebrow="Insights"
+        title="Article not found"
+        intro="It may have moved or been removed."
+      >
         <Button asChild>
           <Link to="/insights">All insights</Link>
         </Button>
@@ -33,7 +41,9 @@ function ArticlePage() {
   return (
     <SiteLayout>
       <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-primary">{a.category} · {a.date}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+          {a.category} · {a.date}
+        </p>
         <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight">{a.title}</h1>
         <div className="mt-8 space-y-5 text-lg leading-relaxed text-foreground/90">
           {a.body.map((p, i) => (

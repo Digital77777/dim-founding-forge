@@ -13,6 +13,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import { youtubeEmbedUrl, youtubeId, youtubeThumb } from "@/lib/reels";
+import { initials, timeAgo } from "@/lib/community-format";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,30 +40,6 @@ export type PostAuthor = {
 };
 
 export type PostComment = { id: string; post_id: string; user_id: string; body: string };
-
-export function timeAgo(iso: string) {
-  const diff = Date.now() - new Date(iso).getTime();
-  const mins = Math.round(diff / 60000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins}m`;
-  const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours}h`;
-  const days = Math.round(hours / 24);
-  if (days < 30) return `${days}d`;
-  const months = Math.round(days / 30);
-  if (months < 12) return `${months} months`;
-  return `${Math.round(months / 12)}y`;
-}
-
-export function initials(name: string | null) {
-  if (!name) return "DM";
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase() ?? "")
-    .join("");
-}
 
 type Handlers = {
   liked: boolean;
@@ -302,7 +279,8 @@ export function MediaPostCard({
     const container = mediaContainerRef.current;
     if (!container) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio >= 0.6),
+      ([entry]) =>
+        setInView(Boolean(entry && entry.isIntersecting && entry.intersectionRatio >= 0.6)),
       { threshold: [0, 0.6, 1] },
     );
     observer.observe(container);

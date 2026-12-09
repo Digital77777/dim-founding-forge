@@ -106,11 +106,11 @@ const POSTS: Record<
 };
 
 function adminClient() {
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
-  if (!process.env.SUPABASE_URL || !serviceKey) {
+  const serviceKey = process.env["SUPABASE_SERVICE_ROLE_KEY"] || process.env["SUPABASE_SECRET_KEY"];
+  if (!process.env["SUPABASE_URL"] || !serviceKey) {
     throw new Error("Supabase admin credentials are not configured");
   }
-  return createClient(process.env.SUPABASE_URL, serviceKey, {
+  return createClient(process.env["SUPABASE_URL"], serviceKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 }
@@ -146,13 +146,15 @@ async function ensureAgent(
 }
 
 export const Route = createFileRoute("/api/community-agents/daily")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {
         const authorization = request.headers.get("authorization");
-        const configuredTokens = [process.env.CRON_SECRET, process.env.SUPABASE_SECRET_KEY].filter(
-          Boolean,
-        );
+        const configuredTokens = [
+          process.env["CRON_SECRET"],
+          process.env["SUPABASE_SECRET_KEY"],
+        ].filter(Boolean);
         const isVercelCron = request.headers.get("x-vercel-cron") === "1";
         if (
           !isVercelCron &&
@@ -168,6 +170,7 @@ export const Route = createFileRoute("/api/community-agents/daily")({
           agentIds.push(userId);
           const options = POSTS[agent.slug];
           const post = options[new Date().getDate() % options.length];
+          if (!post) throw new Error(`No posts configured for ${agent.slug}`);
           const { data, error } = await supabase
             .from("posts")
             .insert({

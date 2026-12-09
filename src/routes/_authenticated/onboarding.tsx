@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { FoundingBadge, foundingLabel } from "@/components/dim/FoundingBadge";
+import { Switch } from "@/components/ui/switch";
+import { FoundingBadge } from "@/components/dim/FoundingBadge";
+import { foundingLabel } from "@/lib/dim";
 import { supabase } from "@/integrations/supabase/client";
 import { firstName, useMember, useInvalidateMember } from "@/hooks/use-member";
 import { EXPERIENCE_LEVELS, INTEREST_OPTIONS, ONBOARDING_GOALS } from "@/lib/dim";
@@ -48,6 +50,7 @@ function Onboarding() {
   const [goals, setGoals] = useState<string[]>([]);
   const [level, setLevel] = useState<string>("");
   const [interests, setInterests] = useState<string[]>([]);
+  const [publicProfile, setPublicProfile] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -56,9 +59,9 @@ function Onboarding() {
     if (!userId || isLoading || membership) return;
     const name = (profile?.full_name ?? user?.user_metadata?.["full_name"] ?? null) as
       string | null;
-    supabase
-      .rpc("claim_membership", name ? { _full_name: name } : {})
-      .then(() => invalidateMember());
+    supabase.rpc("claim_membership", name ? { _full_name: name } : {}).then(({ error }) => {
+      if (!error) void invalidateMember();
+    });
   }, [userId, isLoading, membership, profile, user, invalidateMember]);
 
   function toggle(list: string[], set: (v: string[]) => void, value: string) {
@@ -77,6 +80,7 @@ function Onboarding() {
         interests,
         experience_level: level || null,
         onboarding_completed: true,
+        is_public: publicProfile,
       },
       { onConflict: "id" },
     );
@@ -187,11 +191,28 @@ function Onboarding() {
       body: "Learn → Build → Connect → Earn → Grow. Everything connects to the same account and the same progress.",
       canContinue: true,
       content: (
-        <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
-          <li>Goals: {goals.join(", ") || "—"}</li>
-          <li>Experience: {level || "—"}</li>
-          <li>Interests: {interests.join(", ") || "—"}</li>
-        </ul>
+        <div className="mt-6 flex flex-col gap-5">
+          <ul className="space-y-2 text-sm text-muted-foreground">
+            <li>Goals: {goals.join(", ") || "—"}</li>
+            <li>Experience: {level || "—"}</li>
+            <li>Interests: {interests.join(", ") || "—"}</li>
+          </ul>
+          <div className="flex items-start justify-between gap-4 rounded-xl border border-border p-4">
+            <div>
+              <label htmlFor="public-profile" className="text-sm font-semibold">
+                Show my profile in the member directory
+              </label>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Your profile will be public. You can change this later in your profile settings.
+              </p>
+            </div>
+            <Switch
+              id="public-profile"
+              checked={publicProfile}
+              onCheckedChange={setPublicProfile}
+            />
+          </div>
+        </div>
       ),
     },
   ];
